@@ -375,11 +375,47 @@ body:has(.callout[data-callout="card"]:hover) > .popover {
   margin: 1.5rem 0 !important;
   overflow: visible !important;
 
+  // По умолчанию прячем стандартный заголовок "Grid"
   & > .callout-title {
     display: none !important;
   }
 
-  // По умолчанию (просто > [!grid] или > [!grid|2]) — 2 колонки
+  // Красная лента-категория: работает для > [!grid|title], > [!grid|4 title] и т.д.
+  &[data-callout-metadata*="title"] > .callout-title {
+    display: inline-flex !important;
+    align-items: center !important;
+    background-color: #D12630 !important;
+    color: #ffffff !important;
+    padding: 0.25rem 0.85rem !important;
+    margin: 0 0 0.9rem 0 !important;
+    border-radius: 6px !important; // Аккуратное скругление без сильного овала
+    width: fit-content !important;
+    max-width: 100% !important;
+
+    .callout-icon,
+    .fold-callout-icon {
+      display: none !important;
+    }
+
+    .callout-title-inner,
+    .callout-title-inner p {
+      font-family: var(--headerFont), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+      font-size: 1.4rem !important; // В масштаб подзаголовков сайта (ПК)
+      font-weight: 600 !important; // Как у всех заголовков в разделе 1
+      letter-spacing: -0.02em !important; // Фирменное сжатие букв как у "Персонажи" / "Второстепенные"
+      color: #ffffff !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      line-height: 1.25 !important;
+
+      @media (max-width: 600px) {
+        font-size: 1.2rem !important; // Адаптация для мобильных
+        line-height: 1.2 !important;
+      }
+    }
+  }
+
+  // По умолчанию ( > [!grid] или > [!grid|title] ) — 2 колонки
   & > .callout-content {
     display: grid !important;
     grid-template-columns: repeat(2, 1fr) !important;
@@ -391,13 +427,13 @@ body:has(.callout[data-callout="card"]:hover) > .popover {
     }
   }
 
-  // 1 колонка: > [!grid|1]
-  &[data-callout-metadata="1"] > .callout-content {
+  // 1 колонка: > [!grid|1] или > [!grid|1 title]
+  &[data-callout-metadata*="1"] > .callout-content {
     grid-template-columns: 1fr !important;
   }
 
-  // 3 колонки: > [!grid|3]
-  &[data-callout-metadata="3"] > .callout-content {
+  // 3 колонки: > [!grid|3] или > [!grid|3 title]
+  &[data-callout-metadata*="3"] > .callout-content {
     grid-template-columns: repeat(3, 1fr) !important;
     gap: 0.85rem !important;
 
@@ -410,8 +446,8 @@ body:has(.callout[data-callout="card"]:hover) > .popover {
     }
   }
 
-  // 4 колонки: > [!grid|4]
-  &[data-callout-metadata="4"] > .callout-content {
+  // 4 колонки: > [!grid|4] или > [!grid|4 title]
+  &[data-callout-metadata*="4"] > .callout-content {
     grid-template-columns: repeat(4, 1fr) !important;
     gap: 0.75rem !important;
 
@@ -424,6 +460,7 @@ body:has(.callout[data-callout="card"]:hover) > .popover {
     }
   }
 }
+
 
 
 
@@ -877,45 +914,5 @@ a.tg-banner {
     }
   }
 
-}
-
-// 9. АВТО-ЛЕНТА ДЛЯ ЗАГОЛОВКОВ (## или ###), ПЕРЕД КОТОРЫМИ СТОИТ СЕТКА [!grid]
-.center article h1:has(+ .callout[data-callout="grid"]),
-.center article h2:has(+ .callout[data-callout="grid"]),
-.center article h3:has(+ .callout[data-callout="grid"]) {
-  display: inline-flex !important;
-  align-items: center !important;
-  background-color: #D12630 !important;
-  color: #ffffff !important;
-  padding: 0.35rem 1.15rem 0.35rem 0.9rem !important;
-  margin: 1.75rem 0 0.9rem 0 !important;
-  border-radius: 6px 14px 14px 6px !important;
-  box-shadow: 0 2px 6px rgba(209, 38, 48, 0.22) !important;
-  width: fit-content !important;
-  max-width: 100% !important;
-  font-family: var(--headerFont), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-  font-size: 1.05rem !important; // ПК-размер
-  font-weight: 600 !important;
-  letter-spacing: 0.02em !important;
-  line-height: 1.25 !important;
-
-  // Прячем всплывающий якорь (#) при наведении на ленту
-  a.internal,
-  a[role="anchor"] {
-    display: none !important;
-  }
-
-  @media (max-width: 600px) {
-    font-size: 0.95rem !important; // Мобильный размер
-    line-height: 1.2 !important;
-    margin: 1.35rem 0 0.75rem 0 !important;
-  }
-}
-
-// Убираем лишний верхний отступ у сетки, когда она идёт сразу после ленты
-.center article h1:has(+ .callout[data-callout="grid"]) + .callout[data-callout="grid"],
-.center article h2:has(+ .callout[data-callout="grid"]) + .callout[data-callout="grid"],
-.center article h3:has(+ .callout[data-callout="grid"]) + .callout[data-callout="grid"] {
-  margin-top: 0 !important;
 }
 
