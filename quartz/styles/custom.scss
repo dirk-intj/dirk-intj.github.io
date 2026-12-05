@@ -917,7 +917,7 @@ a.tg-banner {
 
 }
 
-// 9. ИНТЕРАКТИВНЫЙ ПРОСМОТРЩИК КАРТЫ (PANZOOM)
+// 9. ИНТЕРАКТИВНЫЙ ПРОСМОТРЩИК КАРТЫ И ЛИНЕЙКА МАСШТАБА
 .map-viewer {
   position: relative !important;
   width: 100% !important;
@@ -927,7 +927,7 @@ a.tg-banner {
   border-radius: 10px !important;
   background-color: var(--light) !important;
   cursor: grab !important;
-  touch-action: none !important; // Чтобы телефон не скроллил страницу вместо карты
+  touch-action: none !important;
   margin: 1rem 0 !important;
 
   &:active {
@@ -955,6 +955,36 @@ a.tg-banner {
   }
 }
 
+.map-scale {
+  position: absolute !important;
+  left: 14px !important;
+  bottom: 14px !important;
+  z-index: 10 !important;
+  pointer-events: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 4px !important;
+  background-color: rgba(35, 36, 41, 0.78) !important;
+  padding: 5px 9px !important;
+  border-radius: 6px !important;
+  border: 1px solid var(--lightgray) !important;
+
+  .map-scale-label {
+    font-family: var(--codeFont), monospace !important;
+    font-size: 0.8rem !important;
+    line-height: 1 !important;
+    color: #F3E6C9 !important;
+  }
+
+  .map-scale-bar {
+    height: 5px !important;
+    border: 1.5px solid #F3E6C9 !important;
+    border-top: none !important;
+    transition: width 0.1s ease !important;
+  }
+}
+
 .map-controls {
   position: absolute !important;
   right: 12px !important;
@@ -963,6 +993,7 @@ a.tg-banner {
   flex-direction: column !important;
   gap: 6px !important;
   z-index: 10 !important;
+  pointer-events: auto !important;
 
   button {
     width: 36px !important;
