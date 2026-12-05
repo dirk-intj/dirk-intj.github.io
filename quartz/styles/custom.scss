@@ -917,3 +917,71 @@ a.tg-banner {
 
 }
 
+// 9. ИНТЕРАКТИВНЫЙ ПРОСМОТРЩИК КАРТЫ (PANZOOM)
+.map-viewer {
+  position: relative !important;
+  width: 100% !important;
+  height: 75vh !important;
+  overflow: hidden !important;
+  border: 1px solid var(--lightgray) !important;
+  border-radius: 10px !important;
+  background-color: var(--light) !important;
+  cursor: grab !important;
+  touch-action: none !important; // Чтобы телефон не скроллил страницу вместо карты
+  margin: 1rem 0 !important;
+
+  &:active {
+    cursor: grabbing !important;
+  }
+
+  &.is-fullscreen {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 9999 !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+  }
+
+  img {
+    max-width: none !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    user-select: none !important;
+    -webkit-user-drag: none !important;
+  }
+}
+
+.map-controls {
+  position: absolute !important;
+  right: 12px !important;
+  bottom: 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  z-index: 10 !important;
+
+  button {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 8px !important;
+    border: 1px solid var(--lightgray) !important;
+    background-color: var(--light) !important;
+    color: var(--dark) !important;
+    font-size: 1.2rem !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all 0.15s ease !important;
+
+    &:hover {
+      border-color: #D12630 !important;
+      color: #D12630 !important;
+    }
+  }
+}
