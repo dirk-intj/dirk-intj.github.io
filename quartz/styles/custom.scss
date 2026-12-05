@@ -21,31 +21,27 @@
 }
 
 
-// Полная ликвидация внутреннего скроллбара папок Кварца
-#explorer-content {
-  max-height: none !important;
-  height: auto !important;
-  overflow: visible !important;
-  font-size: 18px;
-}
-
-.content-meta {
-  display: none !important;
-}
-
+// Включаем плавную прокрутку в проводнике, если папок много
+#explorer-content,
 div.explorer-content {
-  max-height: none !important;
-  height: auto !important;
-  overflow: visible !important;
+  max-height: calc(100vh - 200px) !important;
+  overflow-y: auto !important;
+  font-size: 18px;
+  scrollbar-width: thin; // Аккуратный тонкий скроллбар для Firefox
 }
 
-// Прячем системный серый ползунок прокрутки для всех браузеров
+// Аккуратный тонкий скроллбар в цвет темы (вместо громоздкого серого)
 #explorer-content::-webkit-scrollbar,
 div.explorer-content::-webkit-scrollbar {
-  display: none !important;
-  width: 0 !important;
-  height: 0 !important;
+  width: 5px !important;
 }
+
+#explorer-content::-webkit-scrollbar-thumb,
+div.explorer-content::-webkit-scrollbar-thumb {
+  background-color: var(--lightgray) !important;
+  border-radius: 4px !important;
+}
+
 
 // 0. ГЛОБАЛЬНОЕ СГЛАЖИВАНИЕ И СИНХРОНИЗАЦИЯ ТЕЛА САЙТА
 // Этот блок убирает «пиксельную резкость» и делает буквы мягкими, как в Obsidian
