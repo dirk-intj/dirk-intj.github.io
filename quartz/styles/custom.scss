@@ -399,6 +399,10 @@ body:has(.callout[data-callout="card"]:hover) > .popover {
     }
 
     .callout-title-inner,
+    .callout-title-inner h1,
+    .callout-title-inner h2,
+    .callout-title-inner h3,
+    .callout-title-inner h4,
     .callout-title-inner p {
       font-family: var(--headerFont), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
       font-size: 1.05rem !important; // ПК-размер
