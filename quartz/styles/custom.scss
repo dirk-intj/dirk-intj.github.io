@@ -291,13 +291,13 @@ h1, h2, h3, h4, h5, h6, .folder-title, .page-title {
       }
     }
 
-    li:not(:has(em)) {
+      li:not(:has(em)) {
       background: transparent !important;
       border: none !important;
       border-bottom: 1px solid var(--lightgray) !important;
       border-radius: 0 !important;
-      padding: 0.25rem 0 0.45rem 0 !important;
-      margin: 1.65rem 0 0.9rem 0 !important;
+      padding: 0.25rem 0 0.5rem 0 !important;
+      margin: 1.75rem 0 0.9rem 0 !important;
 
       &:first-child {
         margin-top: 0 !important;
@@ -308,23 +308,22 @@ h1, h2, h3, h4, h5, h6, .folder-title, .page-title {
       }
 
       &::before {
-        top: 0.55rem !important;
-        left: calc(-1.5rem - 5px) !important;
-        width: 8px !important;
-        height: 8px !important;
-        border-radius: 2px !important;
-        background-color: var(--dark) !important;
-        border: 2px solid var(--light) !important;
+        display: none !important;
       }
 
       strong {
-        font-size: 0.85rem !important;
+        font-size: 1.2rem !important;
         font-weight: 700 !important;
-        letter-spacing: 0.09em !important;
+        letter-spacing: 0.06em !important;
         text-transform: uppercase !important;
         color: #D12630 !important;
+
+        @media (max-width: 600px) {
+          font-size: 1.1rem !important;
+        }
       }
     }
+
   }
 }
 
