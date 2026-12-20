@@ -216,7 +216,7 @@ h1, h2, h3, h4, h5, h6, .folder-title, .page-title {
       border-radius: 10px !important;
       padding: 0.95rem 1.25rem !important;
       margin-bottom: 0.85rem !important;
-      font-size: 1rem !important; // 16px для текста комментария
+      font-size: 1rem !important;
       line-height: 1.48 !important;
       color: var(--darkgray) !important;
       transition: border-color 0.2s ease !important;
@@ -225,7 +225,6 @@ h1, h2, h3, h4, h5, h6, .folder-title, .page-title {
         border-color: #D12630 !important;
       }
 
-      // Точка ровно по центру вертикальной линии слева
       &::before {
         content: "" !important;
         position: absolute !important;
@@ -238,7 +237,6 @@ h1, h2, h3, h4, h5, h6, .folder-title, .page-title {
         border: 2px solid var(--light) !important;
       }
 
-      // 1. Название арки — крупно, под масштаб сайта (~19.2px)
       strong {
         color: var(--dark) !important;
         font-size: 1.2rem !important;
@@ -250,7 +248,6 @@ h1, h2, h3, h4, h5, h6, .folder-title, .page-title {
         }
       }
 
-      // 2. Капсула СТАТУСА (*✅ готово*) — увеличена до ~16.8px
       & > em:first-of-type {
         font-style: normal !important;
         font-size: 1.05rem !important;
@@ -268,7 +265,6 @@ h1, h2, h3, h4, h5, h6, .folder-title, .page-title {
         }
       }
 
-      // 3. Счётчик ОБЪЁМА (`287 стр. · 103к слов`) — увеличен до ~16.8px
       code {
         float: right !important;
         font-family: var(--bodyFont), sans-serif !important;
@@ -288,66 +284,50 @@ h1, h2, h3, h4, h5, h6, .folder-title, .page-title {
         }
       }
 
-      // Отступ перед текстом комментария
       br {
         display: block !important;
         content: "" !important;
         margin-top: 0.55rem !important;
       }
     }
-  }
-}
 
-// 7. СВОДКА ОБЪЁМА РУКОПИСИ ( [!stats] )
-.callout[data-callout="stats"] {
-  background-color: var(--light) !important;
-  border: 1px solid var(--lightgray) !important;
-  border-left: 3px solid #D12630 !important; // Строгий красный акцент слева
-  border-radius: 10px !important;
-  padding: 0.9rem 1.25rem !important;
-  margin: 1rem 0 1.25rem 0 !important;
+    li:not(:has(em)) {
+      background: transparent !important;
+      border: none !important;
+      border-bottom: 1px solid var(--lightgray) !important;
+      border-radius: 0 !important;
+      padding: 0.25rem 0 0.45rem 0 !important;
+      margin: 1.65rem 0 0.9rem 0 !important;
 
-  & > .callout-title {
-    display: none !important;
-  }
+      &:first-child {
+        margin-top: 0 !important;
+      }
 
-  & > .callout-content ul {
-    list-style: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    display: grid !important;
-    grid-template-columns: repeat(3, 1fr) !important;
-    gap: 1rem !important;
-    text-align: center !important;
+      &:hover {
+        border-color: var(--lightgray) !important;
+      }
 
-    @media (max-width: 600px) {
-      grid-template-columns: 1fr !important;
-      text-align: left !important;
-      gap: 0.5rem !important;
-    }
-
-    li {
-      margin: 0 !important;
-      font-size: 0.95rem !important;
-      color: var(--darkgray) !important;
+      &::before {
+        top: 0.55rem !important;
+        left: calc(-1.5rem - 5px) !important;
+        width: 8px !important;
+        height: 8px !important;
+        border-radius: 2px !important;
+        background-color: var(--dark) !important;
+        border: 2px solid var(--light) !important;
+      }
 
       strong {
-        display: block !important;
-        font-size: 1.45rem !important;
+        font-size: 0.85rem !important;
         font-weight: 700 !important;
-        color: var(--dark) !important;
-        line-height: 1.2 !important;
-        margin-bottom: 0.15rem !important;
-
-        @media (max-width: 600px) {
-          display: inline !important;
-          font-size: 1.15rem !important;
-          margin-right: 0.4rem !important;
-        }
+        letter-spacing: 0.09em !important;
+        text-transform: uppercase !important;
+        color: #D12630 !important;
       }
     }
   }
 }
+
 
 
 
