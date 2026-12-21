@@ -344,13 +344,17 @@ h1, h2, h3, h4, h5, h6, .folder-title, .page-title {
     padding: 0 !important;
     margin: 0 !important;
     display: grid !important;
-    grid-template-columns: repeat(3, 1fr) !important;
-    gap: 0.45rem 1rem !important;
+    grid-template-columns: max-content repeat(2, 1fr) !important;
+    grid-auto-flow: column !important;
+    grid-template-rows: auto auto !important;
+    gap: 0.45rem 1.5rem !important;
     text-align: center !important;
     align-items: center !important;
 
     @media (max-width: 600px) {
       grid-template-columns: 1fr !important;
+      grid-auto-flow: row !important;
+      grid-template-rows: none !important;
       text-align: left !important;
       gap: 0.4rem !important;
     }
@@ -359,54 +363,51 @@ h1, h2, h3, h4, h5, h6, .folder-title, .page-title {
       margin: 0 !important;
       font-size: 0.95rem !important;
       color: var(--darkgray) !important;
+      white-space: nowrap !important;
 
       strong {
-        display: block !important;
-        font-size: 1.45rem !important;
+        display: inline !important;
+        font-size: 1.35rem !important;
         font-weight: 700 !important;
         color: var(--dark) !important;
         line-height: 1.2 !important;
-        margin-bottom: 0.15rem !important;
 
         @media (max-width: 600px) {
-          display: inline !important;
           font-size: 1.15rem !important;
-          margin-right: 0.4rem !important;
         }
       }
     }
 
-    // 4-й пункт встаёт строго под 2-й колонкой (страницами)
-    li:nth-child(4) {
-      grid-column: 2 !important;
-      padding-top: 0.45rem !important;
-      border-top: 1px solid var(--lightgray) !important;
-      font-size: 0.82rem !important;
-      opacity: 0.85 !important;
+    // 1-й пункт (название) всегда занимает левую колонку целиком и стоит ровно по центру
+    li:first-child {
+      grid-column: 1 !important;
+      grid-row: 1 / -1 !important;
+      align-self: center !important;
+      justify-self: center !important;
+      padding-right: 0.5rem !important;
 
       @media (max-width: 600px) {
-        grid-column: auto !important;
-        padding-top: 0.25rem !important;
-        border-top: none !important;
+        grid-row: auto !important;
+        justify-self: start !important;
+        padding-right: 0 !important;
       }
     }
 
-    // 5-й пункт встаёт строго под 3-й колонкой (словами)
-    li:nth-child(5) {
-      grid-column: 3 !important;
+    // Каждый второй пункт справа (мелкая подпись под крупной цифрой)
+    li:nth-child(odd):not(:first-child) {
       padding-top: 0.45rem !important;
       border-top: 1px solid var(--lightgray) !important;
       font-size: 0.82rem !important;
       opacity: 0.85 !important;
 
       @media (max-width: 600px) {
-        grid-column: auto !important;
         padding-top: 0 !important;
         border-top: none !important;
       }
     }
   }
 }
+
 
 
 
