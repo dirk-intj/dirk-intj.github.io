@@ -345,13 +345,14 @@ h1, h2, h3, h4, h5, h6, .folder-title, .page-title {
     margin: 0 !important;
     display: grid !important;
     grid-template-columns: repeat(3, 1fr) !important;
-    gap: 1rem !important;
+    gap: 0.45rem 1rem !important;
     text-align: center !important;
+    align-items: center !important;
 
     @media (max-width: 600px) {
       grid-template-columns: 1fr !important;
       text-align: left !important;
-      gap: 0.5rem !important;
+      gap: 0.4rem !important;
     }
 
     li {
@@ -374,8 +375,39 @@ h1, h2, h3, h4, h5, h6, .folder-title, .page-title {
         }
       }
     }
+
+    // 4-й пункт встаёт строго под 2-й колонкой (страницами)
+    li:nth-child(4) {
+      grid-column: 2 !important;
+      padding-top: 0.45rem !important;
+      border-top: 1px solid var(--lightgray) !important;
+      font-size: 0.82rem !important;
+      opacity: 0.85 !important;
+
+      @media (max-width: 600px) {
+        grid-column: auto !important;
+        padding-top: 0.25rem !important;
+        border-top: none !important;
+      }
+    }
+
+    // 5-й пункт встаёт строго под 3-й колонкой (словами)
+    li:nth-child(5) {
+      grid-column: 3 !important;
+      padding-top: 0.45rem !important;
+      border-top: 1px solid var(--lightgray) !important;
+      font-size: 0.82rem !important;
+      opacity: 0.85 !important;
+
+      @media (max-width: 600px) {
+        grid-column: auto !important;
+        padding-top: 0 !important;
+        border-top: none !important;
+      }
+    }
   }
 }
+
 
 
 
